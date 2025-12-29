@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Spoken</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // Tailwind 配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4338ca',
+                        secondary: '#818cf8',
+                        accent: '#c7d2fe',
+                        dark: '#1e1b4b',
+                        light: '#f5f3ff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 3s linear infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+            .bg-gradient {
+                background: linear-gradient(135deg, #4338ca 0%, #818cf8 100%);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(67, 56, 202, 0.3);
+            }
+            .btn-hover {
+                transition: all 0.2s ease;
+            }
+            .btn-hover:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 15px rgba(67, 56, 202, 0.4);
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-in;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .number-animation {
+                animation: numberChange 0.5s ease-out;
+            }
+            @keyframes numberChange {
+                0% { transform: scale(0.8); opacity: 0; }
+                50% { transform: scale(1.2); }
+                100% { transform: scale(1); opacity: 1; }
+            }
+        }
+    </style>
+</head>
+<body class="bg-light min-h-screen font-sans text-dark">
+    <!-- 主界面 -->
+    <div id="main-screen" class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+        <div class="w-full max-w-4xl mx-auto">
+            <div class="text-center mb-12 fade-in">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-primary text-shadow-lg mb-4">
+                    复习计划1.0
+                </h1>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+                <!-- 情景预览卡片 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border border-accent/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                            <span class="text-primary font-bold">1</span>
+                        </div>
+                        <h3 class="font-semibold">持续对话</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">分享高考后的暑假经历</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border border-accent/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                            <span class="text-primary font-bold">2</span>
+                        </div>
+                        <h3 class="font-semibold">失物招领</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">火车站丢失行李，联系失物招领处</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border border-accent/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                            <span class="text-primary font-bold">3</span>
+                        </div>
+                        <h3 class="font-semibold">失眠问诊</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">医生问诊失眠患者，提供专业建议</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border border-accent/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                            <span class="text-primary font-bold">4</span>
+                        </div>
+                        <h3 class="font-semibold">英语学习</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">请教英语学习方法，克服口语障碍</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border border-accent/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                            <span class="text-primary font-bold">5</span>
+                        </div>
+                        <h3 class="font-semibold">福州导游</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">介绍福州三坊七巷，回答相关问题</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border border-accent/30">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                            <span class="text-primary font-bold">6</span>
+                        </div>
+                        <h3 class="font-semibold">寒假旅行</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">讨论哈尔滨旅行计划，分享旅行喜好</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 card-hover border border-accent/30 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                            <span class="text-primary font-bold">7</span>
+                        </div>
+                        <h3 class="font-semibold">选修课选择</h3>
+                    </div>
+                    <p class="text-sm text-gray-600">咨询选修课建议，分享选择理由</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button id="start-btn" class="bg-gradient text-white px-10 py-4 rounded-full font-semibold btn-hover shadow-lg">
+                    <i class="fa fa-play-circle mr-2"></i>开始一轮复习吧！
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 抽取界面 -->
+    <div id="draw-screen" class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8 hidden">
+        <div class="w-full max-w-4xl mx-auto">
+            <div class="text-center mb-8 fade-in">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-bold text-primary text-shadow-lg mb-2">
+                    情景抽取
+                </h2>
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                        <span id="draw-count" class="text-2xl font-bold text-primary number-animation">0</span>
+                    </div>
+                    <p class="text-lg text-gray-600">已抽取 / 7 个情景</p>
+                </div>
+            </div>
+            
+            <!-- 抽取结果显示区 -->
+            <div id="result-container" class="bg-white rounded-2xl shadow-xl p-8 mb-10 min-h-[300px] border border-accent/30">
+                <div id="empty-state" class="flex flex-col items-center justify-center h-full text-gray-400">
+                    <i class="fa fa-gift text-6xl mb-4 text-accent"></i>
+                    <p class="text-xl">点击下方按钮抽取第一个情景</p>
+                </div>
+                
+                <div id="result-content" class="hidden">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mr-4">
+                            <span id="situation-number" class="text-white font-bold text-xl">1</span>
+                        </div>
+                        <h3 id="situation-title" class="text-xl font-semibold text-primary">Situation 1</h3>
+                    </div>
+                    
+                    <div id="situation-content" class="prose max-w-none text-gray-700">
+                        <!-- 情景内容将动态插入 -->
+                    </div>
+                </div>
+                
+                <div id="completed-state" class="hidden flex flex-col items-center justify-center h-full text-center">
+                    <div class="animate-pulse-slow mb-4">
+                        <i class="fa fa-check-circle text-7xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-green-600 mb-2">一轮复习完成！</h3>
+                    <p class="text-gray-600 mb-4">2秒后自动返回主界面...</p>
+                </div>
+            </div>
+            
+            <!-- 抽取按钮 -->
+            <div class="text-center">
+                <button id="draw-btn" class="bg-gradient text-white px-12 py-5 rounded-full font-semibold btn-hover shadow-lg text-lg">
+                    <i class="fa fa-random mr-2"></i>抽取下一个情景
+                </button>
+                
+                <!-- 返回按钮 -->
+                <button id="back-btn" class="mt-4 text-primary px-6 py-2 rounded-full font-medium btn-hover">
+                    <i class="fa fa-arrow-left mr-1"></i>返回主界面
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 情景数据
+        const situations = [
+            {
+                title: "Keeping a conversation going",
+                content: `
+                    <p class="font-medium mb-2">Student A: You had a colorful and fulfilling summer vacation after the College Entrance Examination. Share your experience with Student B by answering their questions. Try to add some extra information.</p>
+                    <p class="font-medium">Student B: Ask Student A about their experience during the past summer vacation. Try to use some special interrogative sentences that start with "wh" words such as "who," "what," "where," "when," "why," "which," and "how." Don't forget to comment on their answers.</p>
+                `
+            },
+            {
+                title: "Lost and Found at Railway Station",
+                content: `
+                    <p class="font-medium mb-2">Student A: You are a college student. You have just completed your train journey, but unfortunately, you left a piece of luggage on the train. You need to call the railway station's Lost and Found office to inquire about the procedures for claiming the lost luggage. Clearly state the reason for your call and provide necessary details about the lost item. You also need to confirm your identity with personal information. Listen carefully to the instructions given by the receptionist and end the call with a polite closing and thanks for their assistance.</p>
+                    <p class="font-medium">Student B: You are a railway station receptionist working in the Lost and Found department. You receive a call from a passenger inquiring about their lost luggage. You should ask for a description of the lost item, when and where it was last seen, and any distinguishing features. You also need to keep a detailed record of the information provided, including the passenger's contact number.</p>
+                `
+            },
+            {
+                title: "Doctor Consultation for Insomnia",
+                content: `
+                    <p class="font-medium mb-2">Student A: You are a doctor seeing a patient with insomnia. Please inquire in detail about the patient's condition and provide professional recommendations for managing their sleep disorder. And finally, schedule a follow-up appointment to check on their progress.</p>
+                    <p class="font-medium">Student B: You are a patient seeing a doctor. For the past six months, you’ve been having trouble falling asleep at night. Even when you do manage to fall asleep, you wake up frequently during the night. This sleep disorder has caused great trouble in your work and daily life, and you are desperate for professional advice on how to improve your sleep.</p>
+                `
+            },
+            {
+                title: "Improving English Speaking Skills",
+                content: `
+                    <p class="font-medium">Student A is struggling with English, particularly with speaking and understanding it. Their mind always goes blank whenever they have to speak English in front of others. One day, Student A meets Student B in the school canteen. Student B is fluent in English and often helps others improve their language skills.</p>
+                `
+            },
+            {
+                title: "Tour Guide for Three Lanes and Seven Alleys",
+                content: `
+                    <p class="font-medium mb-2">Student B is visiting Student A in Fuzhou. Student B has never been to Fuzhou before.</p>
+                    <p class="font-medium mb-2">Student A: Give Student B a tour of the Three Lanes and Seven Alleys in Fuzhou.</p>
+                    <p class="font-medium mb-2">Student B: Ask questions about the places Student A shows them.</p>
+                    <p class="font-medium mb-1">Tour guide checklist:</p>
+                    <ul class="list-disc pl-6 mb-0">
+                        <li>Introduce two to four places that are worth visiting.</li>
+                        <li>Give at least one fact about each place.</li>
+                        <li>Comment on some places during the tour.</li>
+                    </ul>
+                `
+            },
+            {
+                title: "Winter Holiday Travel Plans",
+                content: `
+                    <p class="font-medium mb-2">Student A: One day, in the school cafeteria, you encounter your classmate, Student B. You bring up your thoughts about the upcoming winter holiday plans. You're considering taking a trip to Harbin with your best friend during the vacation. This leads to a discussion about what you like and dislike about traveling.</p>
+                    <p class="font-medium">Student B: You are Student A’s classmate. You have a strong passion for traveling. When you meet Student A in the school cafeteria and chat about the planning for the winter vacation, you are happy to share what you like and dislike about traveling.</p>
+                `
+            },
+            {
+                title: "Choosing Optional Courses",
+                content: `
+                    <p class="font-medium mb-2">Student A: You are a freshman student in our university. Next semester, you are required to enroll in an optional course, but you're having a hard time deciding which course you should choose. Therefore, you seek advice from your roommate, Student B.</p>
+                    <p class="font-medium">Student B: You are the roommate of Student A. Share your opinions about which optional course to choose for the next semester and explain your reasons. In addition, talk about your own decision and the reasons for your choice.</p>
+                `
+            }
+        ];
+
+        // DOM 元素
+        const mainScreen = document.getElementById('main-screen');
+        const drawScreen = document.getElementById('draw-screen');
+        const startBtn = document.getElementById('start-btn');
+        const drawBtn = document.getElementById('draw-btn');
+        const backBtn = document.getElementById('back-btn');
+        const drawCount = document.getElementById('draw-count');
+        const emptyState = document.getElementById('empty-state');
+        const resultContent = document.getElementById('result-content');
+        const completedState = document.getElementById('completed-state');
+        const situationNumber = document.getElementById('situation-number');
+        const situationTitle = document.getElementById('situation-title');
+        const situationContent = document.getElementById('situation-content');
+
+        // 抽取状态
+        let drawnIndices = [];
+        let currentCount = 0;
+
+        // 初始化
+        function init() {
+            drawnIndices = [];
+            currentCount = 0;
+            drawCount.textContent = '0';
+            emptyState.classList.remove('hidden');
+            resultContent.classList.add('hidden');
+            completedState.classList.add('hidden');
+            // 确保抽取按钮显示并可用
+            drawBtn.classList.remove('hidden', 'opacity-50', 'cursor-not-allowed');
+            drawBtn.disabled = false;
+        }
+
+        // 随机抽取一个未抽取的情景
+        function drawSituation() {
+            // 检查是否已抽取完所有情景
+            if (drawnIndices.length >= 7) {
+                showCompletedState();
+                return;
+            }
+
+            // 生成随机索引，确保不重复
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * 7);
+            } while (drawnIndices.includes(randomIndex));
+
+            // 记录已抽取的索引
+            drawnIndices.push(randomIndex);
+            currentCount = drawnIndices.length;
+            
+            // 更新计数显示
+            drawCount.textContent = currentCount.toString();
+            drawCount.classList.add('number-animation');
+            setTimeout(() => {
+                drawCount.classList.remove('number-animation');
+            }, 500);
+
+            // 显示抽取结果
+            emptyState.classList.add('hidden');
+            resultContent.classList.remove('hidden');
+            
+            // 更新情景内容
+            const situation = situations[randomIndex];
+            situationNumber.textContent = (randomIndex + 1).toString();
+            situationTitle.textContent = `Situation ${randomIndex + 1}: ${situation.title}`;
+            situationContent.innerHTML = situation.content;
+            
+            // 添加动画效果
+            resultContent.classList.add('fade-in');
+            setTimeout(() => {
+                resultContent.classList.remove('fade-in');
+            }, 500);
+
+            // 如果已抽取7个，隐藏抽取按钮
+            if (currentCount >= 7) {
+                drawBtn.classList.add('hidden');
+            }
+        }
+
+        // 显示完成状态
+        function showCompletedState() {
+            emptyState.classList.add('hidden');
+            resultContent.classList.add('hidden');
+            completedState.classList.remove('hidden');
+            
+            // 2秒后返回主界面
+            setTimeout(() => {
+                drawScreen.classList.add('hidden');
+                mainScreen.classList.remove('hidden');
+                init();
+            }, 2000);
+        }
+
+        // 事件监听
+        startBtn.addEventListener('click', () => {
+            mainScreen.classList.add('hidden');
+            drawScreen.classList.remove('hidden');
+            init();
+            
+            // 自动抽取第一个情景
+            drawSituation();
+            
+            // 添加入场动画
+            setTimeout(() => {
+                drawScreen.classList.add('fade-in');
+            }, 100);
+        });
+
+        drawBtn.addEventListener('click', drawSituation);
+
+        backBtn.addEventListener('click', () => {
+            drawScreen.classList.add('hidden');
+            mainScreen.classList.remove('hidden');
+            init();
+        });
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', init);
+
+        // 响应式调整
+        window.addEventListener('resize', () => {
+            // 确保在不同屏幕尺寸下正常显示
+            const width = window.innerWidth;
+            if (width < 768) {
+                document.querySelectorAll('.card-hover').forEach(card => {
+                    card.classList.remove('hover:translate-y-[-5px]');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
